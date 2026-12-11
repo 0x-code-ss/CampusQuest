@@ -1,0 +1,4 @@
+# Protect shared contracts and database schema from unreviewed changes.
+/packages/shared/** @0xshellghost @Tanvi-tech612
+/apps/api/prisma/schema.prisma @0xshellghost @Tanvi-tech612
+/.github/CODEOWNERS @0xshellghost @Tanvi-tech612

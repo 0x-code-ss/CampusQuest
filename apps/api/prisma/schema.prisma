@@ -1,0 +1,333 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  username    String   @unique
+  displayName String
+  avatarUrl   String?
+  provider    String?
+  providerId  String?
+  role        String   @default("student")
+  xp          Int      @default(0)
+  bio         String?
+  batch       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  submittedPlaces Place[]          @relation("PlaceSubmitter")
+  reviewedPlaces  Place[]          @relation("PlaceReviewer")
+  uploadedPhotos  PlacePhoto[]     @relation("PhotoUploader")
+  reviewedPhotos  PlacePhoto[]     @relation("PhotoReviewer")
+  authoredLore    PlaceLore[]      @relation("LoreAuthor")
+  reviewedLore    PlaceLore[]      @relation("LoreReviewer")
+  submittedTrivia TriviaQuestion[] @relation("TriviaAuthor")
+  reviewedTrivia  TriviaQuestion[] @relation("TriviaReviewer")
+  reviews         Review[]
+  userQuests      UserQuest[]
+  userBadges      UserBadge[]
+  xpEvents        XpEvent[]
+  minigameScores  MinigameScore[]
+  reportsFiled    Report[]         @relation("ReportReporter")
+  reportsResolved Report[]         @relation("ReportResolver")
+  auditLogs       AuditLog[]
+
+  @@unique([provider, providerId])
+  @@index([xp(sort: Desc)])
+  @@index([role])
+}
+
+model Place {
+  id              String    @id @default(cuid())
+  name            String
+  slug            String    @unique
+  description     String?
+  category        String
+  zone            String
+  latitude        Float
+  longitude       Float
+  address         String?
+  avgCostForTwo   Int?
+  isLateNight     Boolean   @default(false)
+  status          String    @default("pending")
+  rejectionReason String?
+  game            Json?
+  submittedById   String
+  submittedBy     Profile   @relation("PlaceSubmitter", fields: [submittedById], references: [id], onDelete: Cascade)
+  reviewedById    String?
+  reviewedBy      Profile?  @relation("PlaceReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  hours           PlaceHour[]
+  items           PlaceItem[]
+  photos          PlacePhoto[]
+  lores           PlaceLore[]
+  triviaQuestions TriviaQuestion[]
+  reviews         Review[]
+  npc             Npc?
+  reports         Report[]
+
+  @@index([status, category])
+  @@index([status, zone])
+  @@index([latitude, longitude])
+  @@index([submittedById])
+}
+
+model PlaceHour {
+  id              String  @id @default(cuid())
+  placeId         String
+  place           Place   @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  dayOfWeek       Int
+  openTime        String
+  closeTime       String
+  isClosed        Boolean @default(false)
+  crossesMidnight Boolean @default(false)
+
+  @@unique([placeId, dayOfWeek])
+  @@index([placeId])
+}
+
+model PlaceItem {
+  id          String   @id @default(cuid())
+  placeId     String
+  place       Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  name        String
+  priceInr    Int
+  category    String?
+  isVeg       Boolean  @default(true)
+  isPopular   Boolean  @default(false)
+  isAvailable Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([placeId])
+  @@index([priceInr])
+}
+
+model PlacePhoto {
+  id           String    @id @default(cuid())
+  placeId      String
+  place        Place     @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  uploadedById String
+  uploadedBy   Profile   @relation("PhotoUploader", fields: [uploadedById], references: [id], onDelete: Cascade)
+  url          String
+  caption      String?
+  isCover      Boolean   @default(false)
+  status       String    @default("pending")
+  reviewedById String?
+  reviewedBy   Profile?  @relation("PhotoReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([placeId, status])
+  @@index([uploadedById])
+}
+
+model PlaceLore {
+  id           String    @id @default(cuid())
+  placeId      String
+  place        Place     @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  authorId     String
+  author       Profile   @relation("LoreAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  title        String
+  content      String
+  era          String?
+  upvotes      Int       @default(0)
+  status       String    @default("pending")
+  reviewedById String?
+  reviewedBy   Profile?  @relation("LoreReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([placeId, status])
+  @@index([authorId])
+}
+
+model TriviaQuestion {
+  id           String    @id @default(cuid())
+  placeId      String?
+  place        Place?    @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  authorId     String
+  author       Profile   @relation("TriviaAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  question     String
+  options      String[]
+  correctIndex Int
+  explanation  String?
+  category     String    @default("campus")
+  difficulty   String    @default("medium")
+  status       String    @default("pending")
+  reviewedById String?
+  reviewedBy   Profile?  @relation("TriviaReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([status, category])
+  @@index([authorId])
+}
+
+model Npc {
+  id        String   @id @default(cuid())
+  placeId   String?  @unique
+  place     Place?   @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  name      String
+  role      String
+  spriteKey String
+  mapZone   String
+  tileX     Int
+  tileY     Int
+  facing    String   @default("down")
+  dialogue  Json
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([mapZone, isActive])
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  placeId      String
+  place        Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  authorId     String
+  author       Profile  @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  rating       Int
+  comment      String?
+  visitCostInr Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([placeId, authorId])
+  @@index([placeId])
+  @@index([authorId])
+}
+
+model Quest {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  category    String
+  xpReward    Int
+  requirement Json
+  targetCount Int      @default(1)
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userQuests UserQuest[]
+}
+
+model UserQuest {
+  id          String    @id @default(cuid())
+  userId      String
+  user        Profile   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questId     String
+  quest       Quest     @relation(fields: [questId], references: [id], onDelete: Cascade)
+  progress    Int       @default(0)
+  status      String    @default("in_progress")
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([userId, questId])
+  @@index([userId, status])
+}
+
+model Badge {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  icon        String
+  tier        String   @default("bronze")
+  criteria    Json?
+  createdAt   DateTime @default(now())
+
+  userBadges UserBadge[]
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  user      Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId   String
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  awardedAt DateTime @default(now())
+
+  @@unique([userId, badgeId])
+  @@index([userId])
+}
+
+model XpEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  user       Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount     Int
+  reason     String
+  entityType String?
+  entityId   String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model MinigameScore {
+  id        String   @id @default(cuid())
+  userId    String
+  user      Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameType  String
+  score     Int
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([gameType, score(sort: Desc)])
+  @@index([userId, gameType])
+}
+
+model Report {
+  id             String    @id @default(cuid())
+  reporterId     String
+  reporter       Profile   @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetType     String
+  targetId       String
+  placeId        String?
+  place          Place?    @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  reason         String
+  details        String?
+  status         String    @default("pending")
+  resolvedById   String?
+  resolvedBy     Profile?  @relation("ReportResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+  resolutionNote String?
+  resolvedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([targetType, targetId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      Profile? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+}
