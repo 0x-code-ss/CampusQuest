@@ -1,0 +1,7 @@
+Name: Pravin G
+College: SSN College of Engineering, Chennai
+Roll Number: 3122237001041
+Branch: M.Tech CSE (Integrated)
+Year(1st/2nd/3rd/4th/Dropout): 3rd
+GitHub Username: PRAVIN-952006
+One Survival Tip for Your Campus: Ship clean code early, read the docs thoroughly, and build with peers who push your standards higher.
