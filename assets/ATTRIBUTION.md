@@ -24,6 +24,8 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Night Canteen | Sprite | @epsilon-rbtcs — Original 16×16 pixel art, drawn with Codex using Node.js | MIT | `assets/sprites/night-canteen.png` |
 | Maggi Bowl | Sprite | @epsilon-rbtcs — Original 16×16 pixel art, drawn with Codex using Node.js | MIT | `assets/sprites/maggi-bowl.png` |
 | Cold Coffee | Sprite | @epsilon-rbtcs — Original 16×16 pixel art, drawn with Codex using Node.js | MIT | `assets/sprites/cold-coffee.png` |
+| E-Rickshaw | Sprite | Tejasv Lata (@tejasv01) — Original 16×16 pixel art (Python/Pillow) | CC0-1.0 | `assets/sprites/e-rickshaw.png` |
+| Fresher Backpack | Sprite | Tejasv Lata (@tejasv01) — Original 16×16 pixel art (Python/Pillow) | CC0-1.0 | `assets/sprites/fresher-backpack.png` |
 | XP Coin | Sprite | Kenney — [1-Bit Pack 1.2](https://kenney.nl/assets/1-bit-pack), extracted with AI assistance by @thenix09 | CC0-1.0 | `assets/sprites/xp-coin.png` |
 | Cafe Dhokla | Sprite | pdmakwana2010 Tool (pixilart.com)| Contributor-created | `assets/sprites/cafe-dhokla.png` | 
 | CC3 Building | Sprite | Garv Arora (@Suddokusnake) — Original 16×16 pixel art, created with Python Pillow | CC0-1.0 | `assets/sprites/cc3-building.png` |
