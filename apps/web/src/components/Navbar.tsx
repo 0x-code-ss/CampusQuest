@@ -1,3 +1,8 @@
+import { useState, type MouseEvent } from 'react';
+import compass from '../../../../assets/sprites/quest-compass.png';
+import PixelIcon from './PixelIcon';
+import RetroButton from './RetroButton';
+
 export type TabId = 'explore' | 'map' | 'eats' | 'profile' | 'admin';
 export type UserRole = 'student' | 'moderator';
 
@@ -24,84 +29,6 @@ interface NavbarProps {
   onRoleChange: (role: UserRole) => void;
 }
 
-function TabIcon({ id }: { id: TabId }) {
-  const cls = 'h-5 w-5 shrink-0';
-  switch (id) {
-    case 'explore':
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={cls}
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="9" />
-          <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
-        </svg>
-      );
-    case 'map':
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={cls}
-          aria-hidden="true"
-        >
-          <path d="M12 21s-6-5.6-6-10a6 6 0 1 1 12 0c0 4.4-6 10-6 10Z" />
-          <circle cx="12" cy="11" r="2.2" />
-        </svg>
-      );
-    case 'eats':
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={cls}
-          aria-hidden="true"
-        >
-          <path d="M4 3v7a4 4 0 0 0 4 4v7" />
-          <path d="M8 3v7" />
-          <path d="M16 3v18" />
-          <path d="M20 3v6a4 4 0 0 1-4 4" />
-        </svg>
-      );
-    case 'profile':
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={cls}
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="8" r="4" />
-          <path d="M5 20a7 7 0 0 1 14 0" />
-        </svg>
-      );
-    case 'admin':
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={cls}
-          aria-hidden="true"
-        >
-          <path d="M12 3 5 6v6c0 5 3.2 8.4 7 9 3.8-.6 7-4 7-9V6l-7-3Z" />
-          <path d="m9.5 12 1.8 1.8 3.5-3.8" />
-        </svg>
-      );
-  }
-}
-
 export default function Navbar({
   appName,
   activeTab,
@@ -109,115 +36,86 @@ export default function Navbar({
   onNavigate,
   onRoleChange,
 }: NavbarProps) {
-  const visibleItems = NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator');
+  const [title, edition] = appName.split(': ');
+  const [night, setNight] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'night',
+  );
+
+  function toggleTheme() {
+    const theme = night ? 'day' : 'night';
+    document.documentElement.dataset.theme = theme;
+    setNight(!night);
+    try {
+      localStorage.setItem('campusquest-theme', theme);
+    } catch {
+      // Storage can be blocked. Switching themes still works for this tab.
+    }
+  }
+
+  function follow(event: MouseEvent<HTMLAnchorElement>, path: NavItem['path']) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onNavigate(path);
+  }
 
   return (
-    <>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
-          <a
-            href="/explore"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/explore');
-            }}
-            className="flex min-w-0 items-center gap-2 text-slate-900"
-          >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-              CQ
-            </span>
-            <h1 className="truncate text-base font-semibold tracking-tight sm:text-lg">
-              {appName}
-            </h1>
-          </a>
-
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-            {visibleItems.map((item) => {
-              const isActive = activeTab === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.path}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(item.path);
-                  }}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
-                >
-                  <TabIcon id={item.id} />
-                  <span>{item.label}</span>
-                </a>
-              );
-            })}
-          </nav>
-
-          <div
-            className="flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs"
-            role="group"
-            aria-label="Active role preview"
-          >
-            <button
-              type="button"
-              onClick={() => onRoleChange('student')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                role === 'student'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Student
-            </button>
-            <button
-              type="button"
-              onClick={() => onRoleChange('moderator')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                role === 'moderator'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Mod
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <nav
-        aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
-      >
-        <div
-          className={`mx-auto grid max-w-md ${
-            visibleItems.length === 5 ? 'grid-cols-5' : 'grid-cols-4'
-          }`}
+    <header className="sticky top-0 z-30 border-b-4 border-pixel bg-card">
+      <div className="shell flex items-center justify-between gap-2 py-3 lg:py-4">
+        <a
+          href="/explore"
+          onClick={(e) => follow(e, '/explore')}
+          aria-label={appName}
+          className="flex min-w-0 items-center gap-2 sm:gap-3"
         >
-          {visibleItems.map((item) => {
-            const isActive = activeTab === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.path}
-                aria-current={isActive ? 'page' : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(item.path);
-                }}
-                className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
-                }`}
+          <img className="sprite hidden w-8 min-[350px]:block sm:w-12" src={compass} alt="" />
+          <h1 className="text-[10px] sm:text-base">
+            {title}
+            <span className="mt-1 block font-body text-[10px] font-bold tracking-[0.16em] text-muted uppercase sm:text-xs">
+              {edition}
+            </span>
+          </h1>
+        </a>
+
+        <nav aria-label="Primary navigation" className="tab-bar">
+          {NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator').map((item) => (
+            <a
+              key={item.id}
+              href={item.path}
+              aria-current={activeTab === item.id ? 'page' : undefined}
+              onClick={(e) => follow(e, item.path)}
+            >
+              <PixelIcon name={item.id} />
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 sm:gap-4">
+          <div className="role-switch" role="group" aria-label="Active role preview">
+            {(['student', 'moderator'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={role === value}
+                aria-label={value === 'moderator' ? 'Moderator' : 'Student'}
+                onClick={() => onRoleChange(value)}
               >
-                <TabIcon id={item.id} />
-                <span className="truncate">{item.label}</span>
-              </a>
-            );
-          })}
+                {value === 'student' ? 'Student' : 'Mod'}
+              </button>
+            ))}
+          </div>
+          <RetroButton
+            data-theme-toggle
+            aria-label="Night mode"
+            aria-pressed={night}
+            title={night ? 'Switch to day' : 'Switch to night'}
+            className="aspect-square p-0 text-gold-xp"
+            onClick={toggleTheme}
+          >
+            <PixelIcon name={night ? 'sun' : 'moon'} />
+          </RetroButton>
         </div>
-      </nav>
-    </>
+      </div>
+    </header>
   );
 }

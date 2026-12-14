@@ -1,0 +1,186 @@
+@theme inline {
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'Space Grotesk Variable', system-ui, sans-serif;
+  --color-surface: var(--surface);
+  --color-sky: var(--sky);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-pixel: var(--pixel);
+  --color-open-green: var(--open-green);
+  --color-closed-red: var(--closed-red);
+  --color-gold-xp: var(--gold-xp);
+}
+
+:root {
+  color-scheme: light;
+  --surface: #f6f0da;
+  --card: #fffdf1;
+  --ink: #202435;
+  --muted: #525564;
+  --pixel: #242539;
+  --shadow: #c9b995;
+  --open-green: #0c6a45;
+  --closed-red: #b32b32;
+  --gold-xp: #885100;
+  --sky: #87d7fa;
+  --horizon: #d6f7fc;
+  --scene: url('../assets/iiita-day.png');
+  --focus: #0057b7;
+  --sunlight: #ffcf4b;
+  --on-sunlight: #222134;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+  --surface: #141729;
+  --card: #272d49;
+  --ink: #fff5d8;
+  --muted: #cdd2ed;
+  --pixel: #8893c0;
+  --shadow: #090e21;
+  --open-green: #6ee7a5;
+  --closed-red: #ff9495;
+  --gold-xp: #ffda72;
+  --sky: #1c2352;
+  --horizon: #58518b;
+  --scene: url('../assets/iiita-night.png');
+  --focus: #80e6ff;
+}
+
+@layer base {
+  /* Preflight resets border-image, including the stepped NES button edge. */
+  .nes-btn {
+    border-image: revert-layer;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: var(--surface);
+  }
+
+  body {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--muted) 13%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 16px 16px;
+  }
+
+  html {
+    cursor: auto;
+    scroll-padding-block: 6rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font: 400 0.875rem/1.55 var(--font-pixel);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 5px;
+  }
+}
+
+@layer components {
+  .retro-card {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    background-color: var(--card);
+    border: 3px solid var(--pixel);
+    box-shadow: 4px 4px var(--shadow);
+    overflow-wrap: anywhere;
+  }
+
+  .retro-card[data-variant='primary'] {
+    border-color: var(--focus);
+  }
+  .retro-card[data-variant='success'] {
+    border-color: var(--open-green);
+  }
+  .retro-card[data-variant='error'] {
+    border-color: var(--closed-red);
+  }
+  .retro-card[data-variant='warning'] {
+    border-color: var(--gold-xp);
+  }
+
+  .retro-button {
+    --face: var(--card);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 40px;
+    max-width: calc(100% - 8px);
+    margin: 4px;
+    padding: 0.5rem 1rem;
+    border-width: 4px;
+    border-image-repeat: stretch;
+    cursor: pointer;
+    background-color: var(--face);
+    color: var(--ink);
+    font: 400 0.7rem/1.6 var(--font-pixel);
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .retro-button::after {
+    pointer-events: none;
+    box-shadow: inset -4px -4px color-mix(in srgb, var(--face) 72%, black);
+  }
+
+  .retro-button.is-primary {
+    --face: var(--sunlight);
+    color: var(--on-sunlight);
+  }
+  .retro-button.is-success {
+    --face: var(--open-green);
+    color: var(--card);
+  }
+  .retro-button.is-error {
+    --face: var(--closed-red);
+    color: var(--card);
+  }
+  .retro-button.is-warning {
+    --face: #ff9950;
+    color: var(--on-sunlight);
+  }
+
+  .retro-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    --face: var(--surface);
+    color: var(--muted);
+  }
+
+  .retro-button:hover:enabled {
+    background-color: color-mix(in srgb, var(--face) 88%, var(--ink));
+  }
+
+  .retro-button:active:enabled {
+    translate: 2px 2px;
+  }
+  .retro-button:focus-visible {
+    outline-offset: 7px;
+  }
+
+  .sprite {
+    image-rendering: pixelated;
+  }
+  .badge {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    padding: 0.5rem;
+    font: 0.625rem/1.6 var(--font-pixel);
+  }
+
+  @media (width < 48rem) {
+    .retro-button {
+      font-size: 0.625rem;
+    }
+  }
+}
