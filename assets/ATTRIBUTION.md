@@ -40,11 +40,6 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Campus Streetlamp       | Sprite        | @YuvrajGotra — Original 16×16 pixel art (Codex, Node.js and pngjs)                                                                                                                                                 | MIT                 | `assets/sprites/campus-streetlamp.png` |
 | Admin Clocktower        | Sprite        | Aditya Das (@dasdev07) — Original 16×16 pixel art, drawn with Node.js                                                                                                                                            | MIT                 | `assets/sprites/admin-clocktower.png` |
 | Campus Dog              | Sprite        | Aditya Das (@dasdev07) — Original 16×16 pixel art, drawn with Node.js                                                                                                                                            | MIT                 | `assets/sprites/campus-dog.png`       |
-
-## Contributor Sprites — Issue #42
-
-| Asset | Category | Author / Source | License | Target Path |
-| :---- | :------- | :-------------- | :------ | :---------- |
-| hostel-building.png | Sprite | sauravkrsingh19 (original 16×16 pixel art) | CC0-1.0 | assets/sprites/hostel-building.png |
-| bicycle.png | Sprite | sauravkrsingh19 (original 16×16 pixel art) | CC0-1.0 | assets/sprites/bicycle.png |
-| student-npc.png | Sprite | sauravkrsingh19 (original 16×16 pixel art) | CC0-1.0 | assets/sprites/student-npc.png |
+| Hostel Building        | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/hostel-building.png` |
+| Bicycle                | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/bicycle.png`         |
+| Student NPC            | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/student-npc.png`     |
