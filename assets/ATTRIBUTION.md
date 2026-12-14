@@ -49,3 +49,22 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Hostel Building        | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/hostel-building.png` |
 | Bicycle                | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/bicycle.png`         |
 | Student NPC            | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/student-npc.png`     |
+
+## Campus sound effects by @epsilon-rbtcs
+
+Original 8-bit sounds by [@epsilon-rbtcs](https://github.com/epsilon-rbtcs), synthesized with a custom Python/NumPy script and encoded with FFmpeg. No external samples were used.
+
+| File | Description | Author / source | License |
+| --- | --- | --- | --- |
+| `assets/audio/epsilon-rbtcs/ui-hover.mp3` | Soft cursor tick | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/ui-click.mp3` | Two-part button press | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/coin-collect.mp3` | Bright two-note coin pickup | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/jump.mp3` | Rising pitch sweep for a jump | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/power-up.mp3` | Rapid ascending boost arpeggio | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/badge-unlock.mp3` | Four-note badge reveal with harmony | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/success-chime.mp3` | Gentle confirmation chord | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/error-buzz.mp3` | Descending double buzz for a blocked action | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/damage-hit.mp3` | Short noise burst with a low impact | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/level-up.mp3` | Syncopated level-up fanfare | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/bicycle-bell.mp3` | Double bicycle bell for campus travel | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
+| `assets/audio/epsilon-rbtcs/map-pin.mp3` | Drop and rebound for a map marker | @epsilon-rbtcs / Python + NumPy | [MIT](../LICENSE) |
