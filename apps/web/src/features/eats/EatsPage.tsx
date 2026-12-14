@@ -1,28 +1,29 @@
+import samosa from '../../../../../assets/sprites/jhalwa-samosa.png';
+import maggi from '../../../../../assets/sprites/maggi-bowl.png';
+import canteen from '../../../../../assets/sprites/night-canteen.png';
+import CampusBanner from '../../components/CampusBanner';
+import RetroCard from '../../components/RetroCard';
+
 export default function EatsPage() {
   return (
-    <section className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <span className="inline-flex rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-          /eats
-        </span>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-          Campus &amp; Jhalwa Eats
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Canteens, late-night maggi points, and budget-friendly spots rated by students.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {[
-          { name: 'Night Canteen', tag: 'Open Late • On Campus' },
-          { name: 'Jhalwa Food Lane', tag: 'Budget Picks • 5 min walk' },
-        ].map((spot) => (
-          <article key={spot.name} className="rounded-xl border border-slate-200 bg-white p-4">
-            <h3 className="text-sm font-semibold text-slate-900">{spot.name}</h3>
-            <p className="mt-1 text-xs text-slate-500">{spot.tag}</p>
-          </article>
-        ))}
+    <section>
+      <CampusBanner icon={maggi} title="Campus & Jhalwa Eats">
+        Grab a quick samosa between lectures or meet friends for chai after class.
+      </CampusBanner>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <RetroCard as="article">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <img className="sprite w-14" src={canteen} alt="" />
+            <span className="badge text-open-green">Open late</span>
+          </div>
+          <h3>Night Canteen</h3>
+          <p className="mt-2 text-muted">On campus, for those late-night Maggi runs.</p>
+        </RetroCard>
+        <RetroCard as="article">
+          <img className="sprite mb-4 w-14" src={samosa} alt="" />
+          <h3>Jhalwa Food Lane</h3>
+          <p className="mt-2 text-muted">Budget snacks about five minutes away on foot.</p>
+        </RetroCard>
       </div>
     </section>
   );

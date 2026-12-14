@@ -70,6 +70,7 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   const navigate = (nextPath: `/${TabId}`) => {
     setPathname(nextPath);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+      window.scrollTo(0, 0);
       window.history.pushState(null, '', nextPath);
     }
   };
@@ -84,9 +85,9 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   const renderPage = () => {
     switch (activeTab) {
       case 'explore':
-        return <ExplorePage />;
+        return <ExplorePage onFindFood={() => navigate('/eats')} />;
       case 'map':
-        return <MapPage />;
+        return <MapPage onFindFood={() => navigate('/eats')} />;
       case 'eats':
         return <EatsPage />;
       case 'profile':
@@ -97,7 +98,7 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen">
       <Navbar
         appName={APP_NAME}
         activeTab={activeTab}
@@ -106,7 +107,7 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
         onRoleChange={handleRoleChange}
       />
 
-      <main className="mx-auto max-w-5xl px-4 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
+      <main className="shell pt-5 pb-28 sm:pt-8 lg:pb-12">{renderPage()}</main>
     </div>
   );
 }
