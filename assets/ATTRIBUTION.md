@@ -1,4 +1,4 @@
-# Asset Attribution Registry
+﻿# Asset Attribution Registry
 
 All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalwa Edition** must be documented here before merging a PR. Do not commit proprietary or unlicensed assets.
 
@@ -17,3 +17,5 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Kulhad Chai             | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/kulhad-chai.png`   |
 | Jhalwa Samosa           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/jhalwa-samosa.png` |
 | Quest Compass           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/quest-compass.png` |
+| Library Book Sprite     | Sprite   | Sanjai Gopal (@Sanjai-Gopal) — Original 16x16 pixel art | MIT      | `assets/sprites/library-book.png` |
+| Explorer Compass Sprite | Sprite   | Sanjai Gopal (@Sanjai-Gopal) — Original 16x16 pixel art | MIT      | `assets/sprites/explorer-compass.png` |
