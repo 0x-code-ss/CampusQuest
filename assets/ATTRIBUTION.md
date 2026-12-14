@@ -19,3 +19,4 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Quest Compass           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/quest-compass.png` |
 | Library Book Sprite     | Sprite   | Sanjai Gopal (@Sanjai-Gopal) — Original 16x16 pixel art | MIT      | `assets/sprites/library-book.png` |
 | Explorer Compass Sprite | Sprite   | Sanjai Gopal (@Sanjai-Gopal) — Original 16x16 pixel art | MIT      | `assets/sprites/explorer-compass.png` |
+| Campus Tree | Sprite | [Kenney, 1-Bit Pack 1.1](https://github.com/zuujis-cc0/opengameart-kenney-2d-art/tree/bd6afa5afcddfdf5b9ab147dec172a6dbe2ea265/1-bit-pack/1bitpack_kenney_1.1), extracted from the 16px tile sheet by @bamanjaynil | CC0-1.0 | `assets/sprites/campus-tree.png` |
