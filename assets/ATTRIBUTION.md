@@ -1,4 +1,4 @@
-﻿# Asset Attribution Registry
+# Asset Attribution Registry
 
 All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalwa Edition** must be documented here before merging a PR. Do not commit proprietary or unlicensed assets.
 
@@ -31,3 +31,6 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | XP Coin                 | Sprite        | Kenney — [1-Bit Pack 1.2](https://kenney.nl/assets/1-bit-pack), extracted with AI assistance by @thenix09                                                                                                          | CC0-1.0             | `assets/sprites/xp-coin.png`          |
 | Cafe Dhokla             | Sprite        | pdmakwana2010 Tool (pixilart.com)                                                                                                                                                                                  | Contributor-created | `assets/sprites/cafe-dhokla.png`      | 
 | CC3 Building            | Sprite        | Garv Arora (@Suddokusnake) — Original 16×16 pixel art, created with Python Pillow                                                                                                                                  | CC0-1.0             | `assets/sprites/cc3-building.png`     |
+| Admin Clocktower        | Sprite        | Aditya Das (@dasdev07) — Original 16×16 pixel art, drawn with Node.js                                                                                                                                            | MIT                 | `assets/sprites/admin-clocktower.png` |
+| Wi-Fi Tower             | Sprite        | Aditya Das (@dasdev07) — Original 16×16 pixel art, drawn with Node.js                                                                                                                                            | MIT                 | `assets/sprites/wifi-tower.png`       |
+| Campus Dog              | Sprite        | Aditya Das (@dasdev07) — Original 16×16 pixel art, drawn with Node.js                                                                                                                                            | MIT                 | `assets/sprites/campus-dog.png`       |
