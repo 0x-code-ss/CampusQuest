@@ -1,4 +1,4 @@
-# Asset Attribution Registry
+﻿# Asset Attribution Registry
 
 All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalwa Edition** must be documented here before merging a PR. Do not commit proprietary or unlicensed assets.
 
@@ -49,3 +49,5 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Hostel Building        | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/hostel-building.png` |
 | Bicycle                | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/bicycle.png`         |
 | Student NPC            | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/student-npc.png`     |
+| Vendor NPC              | Sprite        | Aarav (@Aarav471471) — Original 16x16 pixel art (Python/Pillow)                                                                                                                                                     | MIT                 | `assets/sprites/vendor-npc.png`       |
+| Hostel Gate             | Sprite        | Aarav (@Aarav471471) — Original 16x16 pixel art (Python/Pillow)                                                                                                                                                     | MIT                 | `assets/sprites/hostel-gate.png`      |
