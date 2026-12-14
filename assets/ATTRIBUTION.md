@@ -24,5 +24,5 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Night Canteen | Sprite | @epsilon-rbtcs — Original 16×16 pixel art, drawn with Codex using Node.js | MIT | `assets/sprites/night-canteen.png` |
 | Maggi Bowl | Sprite | @epsilon-rbtcs — Original 16×16 pixel art, drawn with Codex using Node.js | MIT | `assets/sprites/maggi-bowl.png` |
 | Cold Coffee | Sprite | @epsilon-rbtcs — Original 16×16 pixel art, drawn with Codex using Node.js | MIT | `assets/sprites/cold-coffee.png` |
-| Water Tank | Sprite | @yhimanshi - Original 16x16 pixel art, drawn with piskel | MIT | `assets/sprites/WaterTank.png` |
-| Pavillion_IIITA | Sprite | @yhimanshi - Original 16x16 pixel art, drawn with piskel | MIT | `assets/sprites/Pavillion_IIITA.png` |
+| Water Tank | Sprite | @yhimanshi - Original 16x16 pixel art, drawn with piskel | MIT | `assets/sprites/Water_Tank.png` |
+| Pavillion at IIITA | Sprite | @yhimanshi - Original 16x16 pixel art, drawn with piskel | MIT | `assets/sprites/Pavillion_IIITA.png` |
