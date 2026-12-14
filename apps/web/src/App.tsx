@@ -56,6 +56,15 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    if (role !== 'moderator' && pathname.startsWith('/admin')) {
+      window.history.replaceState(null, '', '/explore');
+    }
+  }, [pathname, role]);
+
   const activeTab = resolveTab(pathname, role);
 
   const navigate = (nextPath: `/${TabId}`) => {

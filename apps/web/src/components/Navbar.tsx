@@ -8,7 +8,7 @@ export interface NavItem {
   moderatorOnly?: boolean;
 }
 
-export const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS: NavItem[] = [
   { id: 'explore', label: 'Explore', path: '/explore' },
   { id: 'map', label: 'Map', path: '/map' },
   { id: 'eats', label: 'Eats', path: '/eats' },
