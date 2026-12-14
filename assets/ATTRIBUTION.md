@@ -11,9 +11,10 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 
 ## Registered Assets
 
-| Asset                   | Category | Author / Source            | License  | Target Path                        |
-| :---------------------- | :------- | :------------------------- | :------- | :--------------------------------- |
-| OpenStreetMap Map Tiles | Map      | OpenStreetMap Contributors | ODbL 1.0 | Runtime tile layer (`apps/web`)    |
+| Asset                   | Category | Author / Source            | License  | Target Path                     |
+| :---------------------- | :------- | :------------------------- | :------- | :------------------------------ |
+| OpenStreetMap Map Tiles | Map      | OpenStreetMap Contributors | ODbL 1.0 | Runtime tile layer (`apps/web`) |
+| paratha-plate.png | Food / Sprite | sameergera-pro | Contributor-created| `assets/sprites/paratha-plate.png` |
 | Kulhad Chai             | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/kulhad-chai.png`   |
 | Jhalwa Samosa           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/jhalwa-samosa.png` |
 | Quest Compass           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/quest-compass.png` |
