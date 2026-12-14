@@ -1,4 +1,4 @@
-﻿# Asset Attribution Registry
+# Asset Attribution Registry
 
 All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalwa Edition** must be documented here before merging a PR. Do not commit proprietary or unlicensed assets.
 
@@ -38,3 +38,5 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Jhalwa Juice Cart       | Sprite        | @YuvrajGotra — Original 16×16 pixel art (Codex, Node.js and pngjs)                                                                                                                                                 | MIT                 | `assets/sprites/jhalwa-juice-cart.png` |
 | Campus Bench            | Sprite        | @YuvrajGotra — Original 16×16 pixel art (Codex, Node.js and pngjs)                                                                                                                                                 | MIT                 | `assets/sprites/campus-bench.png`     |
 | Campus Streetlamp       | Sprite        | @YuvrajGotra — Original 16×16 pixel art (Codex, Node.js and pngjs)                                                                                                                                                 | MIT                 | `assets/sprites/campus-streetlamp.png` |
+| Admin Clocktower        | Sprite        | Aditya Das (@dasdev07) — Original 16×16 pixel art, drawn with Node.js                                                                                                                                            | MIT                 | `assets/sprites/admin-clocktower.png` |
+| Campus Dog              | Sprite        | Aditya Das (@dasdev07) — Original 16×16 pixel art, drawn with Node.js                                                                                                                                            | MIT                 | `assets/sprites/campus-dog.png`       |
