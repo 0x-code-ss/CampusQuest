@@ -49,6 +49,18 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Hostel Building        | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/hostel-building.png` |
 | Bicycle                | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/bicycle.png`         |
 | Student NPC            | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/student-npc.png`     |
+| UI Click SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Crisp short 8-bit square-wave button click) | MIT | `assets/audio/PRAVIN-952006/ui-click.mp3` |
+| UI Hover SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Subtle high-pitch triangle-wave menu hover tick) | MIT | `assets/audio/PRAVIN-952006/ui-hover.mp3` |
+| Coin Collect SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Classic two-tone B5 to E6 chiptune coin chime) | MIT | `assets/audio/PRAVIN-952006/coin-collect.mp3` |
+| Jump SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Retro upward frequency-sweep pulse jump) | MIT | `assets/audio/PRAVIN-952006/jump.mp3` |
+| Power-Up SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Rising 5-note 8-bit arpeggio power-up) | MIT | `assets/audio/PRAVIN-952006/power-up.mp3` |
+| Badge Unlock SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (4-note major-chord quest/badge unlock chime) | MIT | `assets/audio/PRAVIN-952006/badge-unlock.mp3` |
+| Success Chime SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Positive two-note triangle-wave confirmation jingle) | MIT | `assets/audio/PRAVIN-952006/success-chime.mp3` |
+| Error Buzz SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Low descending square-wave error buzz) | MIT | `assets/audio/PRAVIN-952006/error-buzz.mp3` |
+| Hit / Damage SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Retro stepped-noise impact burst with pitch drop) | MIT | `assets/audio/PRAVIN-952006/hit-damage.mp3` |
+| Level-Up SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (6-note celebratory chiptune level-up fanfare) | MIT | `assets/audio/PRAVIN-952006/level-up.mp3` |
+| Quest Accept SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (3-note adventure quest accepted chime) | MIT | `assets/audio/PRAVIN-952006/quest-accept.mp3` |
+| Menu Close SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Short descending two-tone panel close sound) | MIT | `assets/audio/PRAVIN-952006/menu-close.mp3` |
 
 
 | Alert SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\Alert.wav` |
