@@ -1,3 +1,4 @@
+import DevAuthSwitcher from './DevAuthSwitcher';
 import { useState, type MouseEvent } from 'react';
 import compass from '../../../../assets/sprites/quest-compass.png';
 import PixelIcon from './PixelIcon';
@@ -27,6 +28,10 @@ interface NavbarProps {
   role: UserRole;
   onNavigate: (path: `/${TabId}`) => void;
   onRoleChange: (role: UserRole) => void;
+  devAuth?: boolean;
+  busy?: boolean;
+  signedIn?: boolean;
+  onLogout?: () => void;
 }
 
 export default function Navbar({
@@ -35,6 +40,10 @@ export default function Navbar({
   role,
   onNavigate,
   onRoleChange,
+  devAuth = false,
+  busy = false,
+  signedIn = false,
+  onLogout,
 }: NavbarProps) {
   const [title, edition] = appName.split(': ');
   const [night, setNight] = useState(
@@ -91,19 +100,23 @@ export default function Navbar({
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          <div className="role-switch" role="group" aria-label="Active role preview">
-            {(['student', 'moderator'] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={role === value}
-                aria-label={value === 'moderator' ? 'Moderator' : 'Student'}
-                onClick={() => onRoleChange(value)}
+          {devAuth && (
+              <DevAuthSwitcher
+                role={signedIn ? role : null}
+                busy={busy}
+                onRoleChange={onRoleChange}
+              />
+            )}
+
+            {signedIn && (
+              <RetroButton
+                disabled={busy}
+                onClick={onLogout}
+                className="text-xs"
               >
-                {value === 'student' ? 'Student' : 'Mod'}
-              </button>
-            ))}
-          </div>
+                Logout
+              </RetroButton>
+            )}
           <RetroButton
             data-theme-toggle
             aria-label="Night mode"
