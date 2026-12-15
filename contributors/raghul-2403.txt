@@ -1,0 +1,7 @@
+﻿Name:Raghul Jaganathan
+College:R.M.K. College of Engineering and Technology
+Roll Number:
+Branch:
+Year(1st/2nd/3rd/4th/Dropout):2nd
+GitHub Username:raghul-2403
+One Survival Tip for Your Campus:Back up your notes and code early, and don't leave things until the night before lab or exam deadlines.
