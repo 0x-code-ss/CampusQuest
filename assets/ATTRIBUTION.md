@@ -10,7 +10,6 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 4. Original art, maps, or audio created by contributors should be credited to the contributor under the repository's MIT license.
 
 ## Registered Assets
-
 | Asset                   | Category      | Author / Source                                                                                                                                                                                                    | License             | Target Path                           |
 | :---------------------- | :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------ | :------------------------------------ |
 | OpenStreetMap Map Tiles | Map           | OpenStreetMap Contributors                                                                                                                                                                                         | ODbL 1.0            | Runtime tile layer (`apps/web`)       |
@@ -55,6 +54,8 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Paratha Plate          | Sprite        | Daksh Agrawal (@IntellectDaksh) - Original 16x16 pixel art (Python/Pillow)                                                                                                                                      | CC0-1.0             | ssets/sprites/paratha-plate.png   |
 | Study Lamp             | Sprite        | Daksh Agrawal (@IntellectDaksh) - Original 16x16 pixel art (Python/Pillow)                                                                                                                                      | CC0-1.0             | ssets/sprites/study-lamp.png      |
 | Exam Hall Pass         | Sprite        | Daksh Agrawal (@IntellectDaksh) - Original 16x16 pixel art (Python/Pillow)                                                                                                                                      | CC0-1.0             | ssets/sprites/exam-hall-pass.png  |
+| Water Tank | Sprite | @yhimanshi - Original 16x16 pixel art, drawn with piskel | MIT | `assets/sprites/Water_Tank.png` |
+| Pavillion at IIITA | Sprite | @yhimanshi - Original 16x16 pixel art, drawn with piskel | MIT | `assets/sprites/Pavillion_IIITA.png` |
 | UI Click SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Crisp short 8-bit square-wave button click) | MIT | `assets/audio/PRAVIN-952006/ui-click.mp3` |
 | UI Hover SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Subtle high-pitch triangle-wave menu hover tick) | MIT | `assets/audio/PRAVIN-952006/ui-hover.mp3` |
 | Coin Collect SFX | Audio | Pravin G (@PRAVIN-952006) — Self-generated 8-bit chiptune synth (Classic two-tone B5 to E6 chiptune coin chime) | MIT | `assets/audio/PRAVIN-952006/coin-collect.mp3` |
