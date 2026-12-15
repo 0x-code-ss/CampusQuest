@@ -49,3 +49,24 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Hostel Building        | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/hostel-building.png` |
 | Bicycle                | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/bicycle.png`         |
 | Student NPC            | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/student-npc.png`     |
+
+
+## Retro SFX pack — Pranay207
+
+Ten mono Ogg Opus effects, each under 50 KB, curated from Kenney’s Digital Audio pack.
+Leading/trailing silence was trimmed, a 1 ms edge fade was applied, and each source
+was peak-normalized to -6 dBFS before encoding at 48 kHz (64 kbps variable bitrate).
+These are suggested gameplay/UI uses; the sounds are not wired into the application.
+
+| File | Description / suggested use | Author / source file | License |
+| :--- | :--- | :--- | :--- |
+| `assets/audio/Pranay207/ui-click.ogg` | Short UI click | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/tone1.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/menu-confirm.ogg` | Two-tone menu confirmation | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/twoTone1.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/collect-coin.ogg` | Bright pickup / coin cue | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/pepSound1.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/jump.ogg` | Short rising jump cue | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/phaseJump1.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/power-up.ogg` | Rising power-up effect | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/powerUp1.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/badge-unlock.ogg` | Three-tone badge unlock cue | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/threeTone1.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/level-up.ogg` | High rising level-up cue | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/highUp.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/error-buzz.ogg` | Low descending error cue | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/lowDown.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/damage-hit.ogg` | Brief zap for damage feedback | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/zap1.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/audio/Pranay207/portal-enter.ogg` | Rising phaser for portal entry | Kenney — [Digital Audio](https://kenney.nl/assets/digital-audio), `Audio/phaserUp1.ogg`; curated by @Pranay207 | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
