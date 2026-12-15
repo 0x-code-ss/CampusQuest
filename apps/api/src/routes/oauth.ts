@@ -165,7 +165,8 @@ export async function oauthRoutes(
       return reply.redirect(
         new URL('/explore', frontendUrl()).toString(),
       );
-    } catch {
+    } catch (error) {
+      request.log.error(error, 'OAuth callback failed');
       return reply.code(400).send({
         error: 'OAuth authentication failed',
       });

@@ -30,7 +30,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
         .map((origin) => origin.trim());
 
       if (!allowedOrigins.includes(request.headers.origin)) {
-        reply.code(403).send({ error: 'Origin not allowed' });
+        return reply.code(403).send({ error: 'Origin not allowed' });
       }
     }
   });

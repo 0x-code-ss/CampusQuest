@@ -253,6 +253,8 @@ describe('Authentication security', () => {
     });
 
     expect(response.statusCode).toBe(403);
+    expect(response.headers['set-cookie']).toBeUndefined();
+    expect(prisma.profile.findUnique).not.toHaveBeenCalled();
   });
 
   it('clears the session cookie on logout', async () => {

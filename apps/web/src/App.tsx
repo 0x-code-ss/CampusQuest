@@ -114,6 +114,7 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     }
     if (!loading && role !== 'moderator' && pathname.startsWith('/admin')) {
       window.history.replaceState(null, '', '/explore');
+      setPathname('/explore');
     }
   }, [pathname, role, loading]);
 
