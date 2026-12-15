@@ -145,3 +145,13 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Level Up SFX           | Audio         | Ankit Bhadra (@epsilon-rbtcs) - Self-generated via Python/NumPy 8-bit synth + FFmpeg                                                                                                                           | MIT                 | `assets/audio/epsilon-rbtcs/level-up.mp3`        |
 | Bicycle Bell SFX       | Audio         | Ankit Bhadra (@epsilon-rbtcs) - Self-generated via Python/NumPy 8-bit synth + FFmpeg                                                                                                                           | MIT                 | `assets/audio/epsilon-rbtcs/bicycle-bell.mp3`    |
 | Map Pin SFX            | Audio         | Ankit Bhadra (@epsilon-rbtcs) - Self-generated via Python/NumPy 8-bit synth + FFmpeg                                                                                                                           | MIT                 | `assets/audio/epsilon-rbtcs/map-pin.mp3`         |
+| UI Click SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit square-wave synth | CC0-1.0 | `assets/audio/bamanjaynil/ui-click.wav` |
+| UI Hover SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit triangle-wave synth | CC0-1.0 | `assets/audio/bamanjaynil/ui-hover.wav` |
+| Coin Collect SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit arpeggio synth | CC0-1.0 | `assets/audio/bamanjaynil/coin-collect.wav` |
+| Jump SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit pitch-sweep synth | CC0-1.0 | `assets/audio/bamanjaynil/jump.wav` |
+| Power-Up SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit arpeggio synth | CC0-1.0 | `assets/audio/bamanjaynil/power-up.wav` |
+| Quest Unlock SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit triangle arpeggio | CC0-1.0 | `assets/audio/bamanjaynil/quest-unlock.wav` |
+| Success Chime SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit major arpeggio | CC0-1.0 | `assets/audio/bamanjaynil/success-chime.wav` |
+| Error Buzz SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit low square-wave synth | CC0-1.0 | `assets/audio/bamanjaynil/error-buzz.wav` |
+| Hit Damage SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit noise + sweep synth | CC0-1.0 | `assets/audio/bamanjaynil/hit-damage.wav` |
+| Level-Up Fanfare SFX | Audio | Jaynil Baman (@bamanjaynil) — Self-generated 8-bit ascending arpeggio | CC0-1.0 | `assets/audio/bamanjaynil/level-up.wav` |
