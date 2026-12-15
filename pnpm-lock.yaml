@@ -75,6 +75,15 @@ importers:
       '@campusquest/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@fontsource-variable/space-grotesk':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/press-start-2p':
+        specifier: ^5.3.1
+        version: 5.3.1
+      nes.css:
+        specifier: ^2.3.0
+        version: 2.3.0
       react:
         specifier: ^19.0.0
         version: 19.3.1
@@ -568,6 +577,12 @@ packages:
 
   '@fastify/proxy-addr@5.1.3':
     resolution: {integrity: sha512-ptgIgB+abBNTs5lsKNvFaKMCauPaTOE6ZIjxJr3FxCLehmYQQKYGg4srwwNICR9QQlFrYw59jWAo+i9GalVCaw==}
+
+  '@fontsource-variable/space-grotesk@5.3.1':
+    resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
+
+  '@fontsource/press-start-2p@5.3.1':
+    resolution: {integrity: sha512-dyMnUtvCuQsIDrPk77UkTeqzw2YO+7wsmOJcxaGlf3s1WQ6WDXqVO3SBpkBfZZLvUtegLAKkbRoMyUZK7g+OSA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1574,6 +1589,10 @@ packages:
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
+  nes.css@2.3.0:
+    resolution: {integrity: sha512-lCFZs9vj3f5RVdbvTL/kSxiYsOARwSeAdJaMNo+bCgmWOO9x8ay7QpT4yQVKHy3r5Dttzd0uqVdpt3fvvx6EpQ==}
+    engines: {node: 10.x}
+
   node-fetch-native@1.6.7:
     resolution: {integrity: sha512-g9yhqoedzIUm0nTnTqAQvueMPVOuIY16bqgAJJC8XOOubYFNwz6IER9qs0Gq2Xd0+CecCKFjtdDTMA4u4xG06Q==}
 
@@ -2317,6 +2336,10 @@ snapshots:
     dependencies:
       '@fastify/forwarded': 3.1.2
       ipaddr.js: 2.5.0
+
+  '@fontsource-variable/space-grotesk@5.3.1': {}
+
+  '@fontsource/press-start-2p@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -3310,6 +3333,8 @@ snapshots:
   nanoid@3.3.20: {}
 
   natural-compare@1.4.0: {}
+
+  nes.css@2.3.0: {}
 
   node-fetch-native@1.6.7: {}
 

@@ -1,1 +1,228 @@
+/* Keep NES resets below Tailwind's base styles and our component layer. */
+@layer theme, nes, base, components, utilities;
+
 @import 'tailwindcss';
+@import 'nes.css/css/nes-core.min.css' layer(nes);
+@import './styles/theme.css';
+
+@layer components {
+  .shell {
+    width: min(71rem, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 0.25rem;
+    font-weight: 700;
+  }
+
+  .tab-bar a {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.8rem;
+    border: 2px solid transparent;
+  }
+
+  .tab-bar a:hover {
+    background: var(--surface);
+  }
+  .role-switch [aria-pressed='false']:hover {
+    background: var(--card);
+  }
+
+  .tab-bar a[aria-current] {
+    color: var(--on-sunlight);
+    background: var(--sunlight);
+    border-color: var(--on-sunlight);
+    box-shadow: 2px 2px var(--on-sunlight);
+  }
+
+  .role-switch {
+    display: flex;
+    border: 2px solid var(--pixel);
+    background: var(--surface);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .role-switch button {
+    min-height: 40px;
+    padding: 0.55rem 0.7rem;
+    cursor: pointer;
+  }
+  .role-switch [aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--card);
+  }
+
+  .campus-banner {
+    padding: 0;
+    background:
+      var(--scene) right bottom / 100% auto no-repeat,
+      linear-gradient(var(--sky), var(--horizon) 80%);
+    image-rendering: pixelated;
+    border-width: 4px;
+    min-height: min(25rem, 34vw);
+  }
+
+  .banner-copy {
+    padding: clamp(1.5rem, 3.5vw, 3.25rem);
+    width: 52%;
+  }
+
+  .banner-copy h2 {
+    margin-block: 1.1rem 0.75rem;
+    font-size: clamp(1.25rem, 2.35vw, 1.95rem);
+    line-height: 1.4;
+    text-shadow: 2px 3px var(--horizon);
+  }
+
+  .banner-copy p {
+    margin-bottom: 1.35rem;
+    max-width: 38ch;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: var(--font-pixel);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 2.5rem 1.4rem;
+    font-size: 1rem;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 6px;
+    border-block: 2px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  }
+
+  .guide-card summary {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    text-wrap: pretty;
+  }
+
+  .guide-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .guide-card summary::after {
+    content: '+';
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font: 1rem var(--font-pixel);
+  }
+
+  .guide-card [open] summary::after {
+    content: '-';
+  }
+  .guide-card:hover,
+  .guide-card:focus-within {
+    box-shadow: 4px 4px var(--ink);
+  }
+  .guide-card:hover summary::after,
+  .guide-card [open] summary::after {
+    color: var(--open-green);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .guide-card summary:hover img {
+      transform: translateY(-3px);
+    }
+  }
+  .guide-title {
+    margin-top: 0.6rem;
+    font: 0.85rem/1.6 var(--font-pixel);
+  }
+  .guide-card p {
+    margin: 0 1.5rem 1.5rem;
+    border-top: 2px dashed var(--shadow);
+    padding-top: 1rem;
+  }
+
+  @media (width < 64rem) {
+    .tab-bar {
+      position: fixed;
+      inset: auto 0 0;
+      padding: 0.4rem 0.4rem calc(0.4rem + env(safe-area-inset-bottom));
+      background: var(--card);
+      border-top: 3px solid var(--pixel);
+      font-size: 0.75rem;
+    }
+
+    .tab-bar a {
+      flex: 1;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.4rem 0;
+    }
+    .guide-card summary {
+      padding: 1rem;
+    }
+    .guide-title {
+      font-size: 0.75rem;
+    }
+    .guide-card summary::after {
+      top: 1rem;
+      right: 1rem;
+    }
+    .banner-copy {
+      padding: 1.5rem 1.5rem 6rem;
+    }
+  }
+
+  @media (width < 48rem) {
+    .shell {
+      width: calc(100% - 2rem);
+    }
+    .role-switch {
+      font-size: 0.75rem;
+    }
+    .role-switch button {
+      padding-inline: 0.4rem;
+    }
+    .campus-banner {
+      background-size:
+        auto clamp(10rem, 46vw, 19rem),
+        100% 100%;
+      background-position:
+        89% bottom,
+        center;
+    }
+    .banner-copy {
+      width: 100%;
+      padding: 1.5rem 1.1rem clamp(10.5rem, 47vw, 20rem);
+    }
+    .banner-copy h2 {
+      font-size: clamp(1.1rem, 5.5vw, 1.6rem);
+    }
+    .banner-copy p {
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      margin: 1.75rem 0 1rem;
+      font-size: 0.875rem;
+    }
+    .guide-card summary {
+      grid-template-columns: auto 1fr;
+      gap: 0.3rem 0.9rem;
+    }
+    .guide-card img {
+      grid-row: span 2;
+      width: 2.75rem;
+    }
+    .guide-title {
+      margin-top: 0;
+      padding-right: 1.5rem;
+    }
+  }
+}
