@@ -49,6 +49,29 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Hostel Building        | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/hostel-building.png` |
 | Bicycle                | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/bicycle.png`         |
 | Student NPC            | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/student-npc.png`     |
+
+
+| Alert SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\Alert.wav` |
+
+| Select SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\blipSelect.wav` |
+
+| Click SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\click.wav` |
+
+| Explosion SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\explosion.wav` |
+
+| Hit SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\hitHurt.wav` |
+
+| Jump SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\jump.wav` |
+
+| Shoot SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\laserShoot.wav` |
+
+| Coin pickup SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\pickupCoin.wav` |
+
+| Power up SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\powerUp.wav` |
+
+| Synth SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\synth.wav` |
+
+| tone SFX              | Audio          | Anugrah sharma -(@Anugrahsharma72) - self gentrated by jsfxr        |CC0-1.0               |`assets\audio\Anugrahsharma72\tone.wav` |
 | UI click (ui-click.wav) | Audio / SFX | sauravkrsingh19 (@sauravkrsingh19) — Original 8-bit chiptune SFX synthesized with a custom Python script | MIT | assets/audio/sauravkrsingh19/ui-click.wav |
 | UI hover (ui-hover.wav) | Audio / SFX | sauravkrsingh19 (@sauravkrsingh19) — Original 8-bit chiptune SFX synthesized with a custom Python script | MIT | assets/audio/sauravkrsingh19/ui-hover.wav |
 | Coin collect (coin-collect.wav) | Audio / SFX | sauravkrsingh19 (@sauravkrsingh19) — Original 8-bit chiptune SFX synthesized with a custom Python script | MIT | assets/audio/sauravkrsingh19/coin-collect.wav |
