@@ -49,3 +49,24 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Hostel Building        | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/hostel-building.png` |
 | Bicycle                | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/bicycle.png`         |
 | Student NPC            | Sprite        | sauravkrsingh19 (@sauravkrsingh19) — Original 16×16 pixel art, generated with a custom Python script                                                                                                          | CC0-1.0             | `assets/sprites/student-npc.png`     |
+
+## 8-bit sound effects by @YuvrajGotra
+
+All 14 sounds were made from scratch with a small Python synth (NumPy and SciPy) and exported as mono Ogg Vorbis files.
+
+| File | Sound | Author / Source | License |
+| :--- | :--- | :--- | :--- |
+| `assets/audio/YuvrajGotra/ui-hover.ogg` | Soft blip when moving between menu items | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/ui-click.ogg` | Short, low click for a selection | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/map-pin.ogg` | A pin drops and bounces once | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/xp-coin.ogg` | Two bright notes for picking up an XP coin | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/jump.ogg` | Rising whistle that dips at the top of a jump | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/power-up.ogg` | A run of notes that speeds up as it climbs | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/quest-start.ogg` | Page flick and three rising notes for a new quest | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/quest-complete.ogg` | A descending reply to the quest start tune | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/badge-unlock.ogg` | Two latch clicks followed by a ringing chord | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/level-up.ogg` | Short fanfare with a high echo | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/error-buzz.ogg` | Two low buzzes for a blocked action | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/damage.ogg` | A burst of noise over a low thud | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/bicycle-bell.ogg` | Two quick rings, the second a little softer | @YuvrajGotra, Python synth | MIT |
+| `assets/audio/YuvrajGotra/lecture-chime.ogg` | Two slow bell tones for the start of class | @YuvrajGotra, Python synth | MIT |
