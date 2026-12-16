@@ -1,0 +1,235 @@
+.eats-banner {
+  min-height: clamp(7rem, 16vw, 10rem);
+  background: linear-gradient(var(--sky), var(--horizon));
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.eats-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  aspect-ratio: 400 / 136;
+  background: var(--scene) right bottom / contain no-repeat;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(to right, transparent, black 24%);
+}
+
+.eats-banner h2 {
+  text-shadow: 2px 3px var(--horizon);
+}
+
+.eats-cart,
+.eats-cat {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 21rem;
+  width: 6rem;
+}
+
+.eats-cat {
+  right: 19rem;
+  width: 2.25rem;
+}
+
+.eats-search:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.eats-filter:hover {
+  box-shadow: 2px 2px var(--pixel);
+}
+
+.eats-filter[aria-pressed='true'],
+.place-close {
+  background: var(--sunlight);
+  color: var(--on-sunlight);
+  border-color: var(--on-sunlight);
+  box-shadow: 2px 2px var(--on-sunlight);
+}
+
+.place-card:hover,
+.place-card:focus-visible {
+  box-shadow: 4px 4px var(--ink);
+}
+
+.place-card:active,
+.place-close:active {
+  translate: 2px 2px;
+  box-shadow: 2px 2px var(--pixel);
+}
+
+[data-place-category='food'] {
+  --accent: #ffb06c;
+}
+[data-place-category='study'] {
+  --accent: #bdaaff;
+}
+[data-place-category='essentials'] {
+  --accent: #6edec5;
+}
+[data-place-category='campus'] {
+  --accent: #8acbff;
+}
+[data-place-category='hangout'] {
+  --accent: #f59abb;
+}
+
+.place-art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 6rem;
+  aspect-ratio: 1;
+  background-color: color-mix(in srgb, var(--accent) 40%, var(--card));
+  background-image: radial-gradient(var(--accent) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.place-art > * {
+  width: 66.67%;
+  height: auto;
+}
+
+.place-category {
+  background: var(--accent);
+  padding: 0.12rem 0.5rem;
+  color: var(--on-sunlight);
+  text-transform: capitalize;
+}
+
+html:has(.place-sheet[open]) {
+  overflow: hidden;
+}
+
+.place-sheet {
+  inset: 0 0 0 auto;
+  width: min(31rem, 95%);
+  height: 100dvh;
+  border-left-width: 4px;
+  --slide-from: 100% 0;
+}
+
+.place-sheet::backdrop {
+  background: rgb(11 15 37 / 60%);
+}
+
+.place-scene {
+  aspect-ratio: 400 / 136;
+  max-height: max(4.5rem, 19dvh);
+  background:
+    var(--scene) center bottom / cover no-repeat,
+    linear-gradient(var(--sky), var(--horizon));
+}
+
+.place-info:focus-visible {
+  outline-offset: -3px;
+}
+
+.place-info > * {
+  padding-block: clamp(0.875rem, 2.2vh, 1.5rem);
+}
+
+.place-info section {
+  border-top: 2px dashed color-mix(in srgb, var(--muted) 38%, transparent);
+}
+
+.place-info h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.8rem;
+  margin-bottom: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.place-panel button:disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  font-size: 0.875rem;
+  color: var(--muted);
+  border: 2px solid var(--pixel);
+  padding: 0.5rem;
+  cursor: not-allowed;
+}
+
+.place-actions {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+@media (width < 60rem) {
+  .eats-cart,
+  .eats-cat {
+    display: none;
+  }
+  .place-art {
+    width: 4.5rem;
+  }
+}
+
+@media (width < 42rem) {
+  .eats-banner::before {
+    height: min(23vw, 100%);
+    top: auto;
+    right: -1rem;
+  }
+  .eats-banner h2 {
+    max-width: 12ch;
+    font-size: clamp(0.8rem, 4vw, 1.125rem);
+  }
+  .place-sheet {
+    inset: auto 0 0;
+    width: 100%;
+    height: 92dvh;
+    border-left: none;
+    border-top-width: 4px;
+    --slide-from: 0 100%;
+  }
+  .place-info > * {
+    padding-block: 0.875rem;
+  }
+}
+
+@media (width < 23rem) {
+  .place-art {
+    width: 3rem;
+  }
+  .place-card {
+    gap: 0.5rem;
+  }
+  .place-actions svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .place-sheet {
+    transition:
+      translate 220ms ease-out,
+      display 220ms allow-discrete,
+      overlay 220ms allow-discrete;
+  }
+  .place-sheet::backdrop {
+    transition:
+      opacity 220ms,
+      display 220ms allow-discrete,
+      overlay 220ms allow-discrete;
+  }
+  .place-sheet:not([open]) {
+    translate: var(--slide-from);
+  }
+  .place-sheet:not([open])::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    .place-sheet[open] {
+      translate: var(--slide-from);
+    }
+    .place-sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
